@@ -1,46 +1,58 @@
-# Getting Started with Create React App
+## News Media Holding — лента новостей
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Коротко: SPA на React + TypeScript с бесконечной прокруткой. Данные из `https://dummyjson.com/posts`. Состояние — Redux Toolkit, UI — Ant Design, стили — SCSS-модули. Архитектура — FSD.
 
-## Available Scripts
+### Быстрый старт
 
-In the project directory, you can run:
+```bash
+npm i
+npm start
+```
 
-### `npm start`
+Откройте `http://localhost:3000`.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Скрипты
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+npm start      # дев-сервер
+npm run build  # продакшн-сборка
+npm test       # jest (preconfig CRA)
+```
 
-### `npm test`
+### Технологии
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- React 19, TypeScript
+- @reduxjs/toolkit, react-redux
+- axios, react-intersection-observer
+- Ant Design 5, SCSS Modules
 
-### `npm run build`
+### Особенности
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Бесконечная прокрутка (пакеты по 10)
+- Состояния загрузки/ошибки/пусто (AntD: Spin/Alert/Empty)
+- Дедупликация постов по `id`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Структура
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+  app/                    # точка входа, глобальные стили
+  entities/news/{model,ui}
+  shared/{api,lib,styles,ui}
+  widgets/news-feed/
+```
 
-### `npm run eject`
+### Ключевые файлы
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+- `src/shared/api/news.ts` — `newsApi.getNews(limit, skip)`, базовый URL: `https://dummyjson.com`
+- `src/shared/lib/store.ts` — `configureStore`, `RootState`, `AppDispatch`
+- `src/entities/news/model/news-slice.ts` — `fetchNews`, `news/loading/error/hasMore/skip`
+- `src/widgets/news-feed/ui/news-feed.tsx` — инфинит-скролл (`useInView`)
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Конфигурация
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+- Переменные окружения не требуются
+- Сменить API: `API_BASE_URL` в `src/shared/api/news.ts`
+- Алиасы путей: `tsconfig.json` (`@/...`)
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+— Коротко и по делу. Для деталей см. код по путям выше.

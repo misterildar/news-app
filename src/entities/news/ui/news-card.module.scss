@@ -1,0 +1,105 @@
+@import "../../../shared/styles/variables.scss";
+
+.card {
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 43, 105, 0.1);
+  border: 1px solid $accent-mint;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+  background: rgba($white, 0.95);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+
+  &:hover {
+    box-shadow: 0 8px 32px rgba(7, 108, 252, 0.2);
+    transform: translateY(-4px);
+    border-color: $primary-blue;
+  }
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: $primary-dark;
+  line-height: 1.4;
+  margin: 0 0 16px 0;
+  padding: 20px 20px 0 20px;
+}
+
+.body {
+  font-size: 14px;
+  color: $gray-500;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+  padding: 0 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: 16px;
+}
+
+.tag {
+  background: linear-gradient(135deg, $accent-mint 0%, $accent-mint-dark 100%);
+  color: $primary-dark;
+  border: 1px solid $accent-mint-dark;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  margin: 0 8px 8px 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid $gray-300;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, $white 0%, #f6f8fa 100%);
+}
+
+.likeButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba($accent-mint-dark, 0.2);
+  border: 1px solid $accent-mint-dark;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: $primary-dark;
+  font-weight: 500;
+
+  &:hover {
+    background: rgba($accent-mint-dark, 0.4);
+    transform: scale(1.05);
+  }
+}
+
+.views {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: $gray-500;
+  font-size: 13px;
+}
+
+.likeIcon {
+  color: $primary-dark;
+  font-size: 16px;
+}
+
+.viewIcon {
+  color: $primary-blue;
+  font-size: 14px;
+}

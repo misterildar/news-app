@@ -1,0 +1,27 @@
+.newsModalRoot {
+  :global(.ant-modal) {
+    width: 95vw;
+    max-width: 1200px;
+  }
+
+  :global(.ant-modal-body) {
+    max-height: 95vh;
+    overflow-y: auto;
+  }
+
+  :global(.ant-modal-wrap) {
+    overflow: hidden;
+  }
+
+  :global(.ant-modal-mask) {
+    position: fixed;
+  }
+}
+
+:global(.ant-modal-open) {
+  body {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+  }
+}

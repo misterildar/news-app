@@ -1,0 +1,20 @@
+$primary-dark: #002b69;
+$primary-blue: #076cfc;
+$accent-mint: #c3fdd4;
+$accent-mint-dark: #aaf2d3;
+
+$white: #ffffff;
+$gray-300: #d1d9e0;
+$gray-500: #6b7280;
+
+$gradient-primary: linear-gradient(
+  135deg,
+  $primary-dark 0%,
+  $primary-blue 100%
+);
+$gradient-background: linear-gradient(
+  135deg,
+  #e0ebf9 0%,
+  #f8fafc 50%,
+  $accent-mint 100%
+);
